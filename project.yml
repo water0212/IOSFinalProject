@@ -1,0 +1,31 @@
+name: PhotoRepair
+options:
+  deploymentTarget:
+    iOS: "17.0"
+  developmentLanguage: zh-Hant
+packages:
+  Firebase:
+    url: https://github.com/firebase/firebase-ios-sdk
+    from: 12.0.0
+  ConfettiSwiftUI:
+    url: https://github.com/simibac/ConfettiSwiftUI
+    from: 2.0.0
+targets:
+  PhotoRepair:
+    type: application
+    platform: iOS
+    sources: [PhotoRepair]
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: 檔案修復室
+        PRODUCT_BUNDLE_IDENTIFIER: com.photorepair.mvp
+        SWIFT_VERSION: 5.0
+    dependencies:
+      - package: Firebase
+        product: FirebaseCore
+      - package: Firebase
+        product: FirebaseAuth
+      - package: Firebase
+        product: FirebaseAI
+      - package: ConfettiSwiftUI
